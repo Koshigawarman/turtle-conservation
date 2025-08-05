@@ -8,6 +8,7 @@ import { fileURLToPath } from "url";
 import path from "path";
 import bookingEmail from "./routes/bookingEmail.js";
 import adminRoute from "./routes/AdminRoute.js";
+import saveMeRouter from "./routes/saveMeRoutes.js";
 
 const app = express();
 
@@ -42,6 +43,12 @@ app.use("/sendEmail", bookingEmail);
 //login
 app.use("/admin", adminRoute);
 app.use("/admin/register", adminRoute);
+
+//saveMe
+// Serve uploaded images statically
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// Use the saveMeRouter
+app.use("/api/saveMe", saveMeRouter);
 
 mongoose
   .connect(mongoDBURL)
